@@ -86,23 +86,23 @@ export default function CookPage() {
   }, [sessionState?.stepRemainingSec])
 
   // drift-safe interval management
-  useEffect(()=> {
-    if (!sessionState || !sessionState.isRunning) {
-      // don't run interval if not running
-      return
-    }
-    // set up interval
-    lastTsRef.current = Date.now()
-    const idt = window.setInterval(()=> {
-      const now = Date.now()
-      const deltaMs = now - lastTsRef.current
-      lastTsRef.current = now
-      const deltaSec = Math.floor(deltaMs / 1000) || 1
-      dispatch(tickSecond({ recipeId: recipe.id, deltaSec }))
-    }, 1000)
-    tickRef.current = idt as any
-    return () => { window.clearInterval(idt); tickRef.current = null }
-  }, [sessionState?.isRunning, sessionState?.stepRemainingSec])
+  // useEffect(()=> {
+  //   if (!sessionState || !sessionState.isRunning) {
+  //     // don't run interval if not running
+  //     return
+  //   }
+  //   // set up interval
+  //   lastTsRef.current = Date.now()
+  //   const idt = window.setInterval(()=> {
+  //     const now = Date.now()
+  //     const deltaMs = now - lastTsRef.current
+  //     lastTsRef.current = now
+  //     const deltaSec = Math.floor(deltaMs / 1000) || 1
+  //     dispatch(tickSecond({ recipeId: recipe.id, deltaSec }))
+  //   }, 1000)
+  //   tickRef.current = idt as any
+  //   return () => { window.clearInterval(idt); tickRef.current = null }
+  // }, [sessionState?.isRunning, sessionState?.stepRemainingSec])
 
   const curIndex = sessionState?.currentStepIndex ?? 0
   const curStep = recipe.steps[curIndex]

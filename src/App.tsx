@@ -5,6 +5,7 @@ import RecipeList from './pages/RecipeList'
 import RecipeForm from './pages/RecipeForm'
 import CookPage from './pages/CookPage'
 import MiniPlayer from './components/MiniPlayer'
+import SessionTicker from './components/SessionTicker'
 
 export default function App() {
   const loc = useLocation()
@@ -31,6 +32,7 @@ export default function App() {
       </AppBar>
 
       <Container sx={{ mt: 4, mb: 8 }}>
+        <SessionTicker />
         <Box>
           <Routes>
             <Route path="/" element={<RecipeList />} />
